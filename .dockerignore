@@ -1,0 +1,94 @@
+# =========================
+# Version control
+# =========================
+.git
+.gitignore
+
+# =========================
+# Docker
+# =========================
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# =========================
+# Python cache & virtualenv
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+.venv/
+venv/
+env/
+ENV/
+
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.cache/
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# LocalStack / AWS artifacts
+# =========================
+.localstack/
+.localstack_volume/
+aws-data/
+.localstack-data/
+
+# =========================
+# PostgreSQL data (se houver no projeto)
+# =========================
+pgdata/
+postgres-data/
+*.sqlite
+*.db
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+*.iml
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Temporary / build artifacts
+# =========================
+dist/
+build/
+tmp/
+temp/
+
+# =========================
+# Test artifacts
+# =========================
+test-results/
+reports/
