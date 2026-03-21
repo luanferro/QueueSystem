@@ -7,9 +7,9 @@ class BrokerClient(ABC):
         pass
 
     @abstractmethod
-    def publish_message(self, queue_url, message):
+    def publish_message(self, queue_url: str, message: dict) -> dict:
         pass
 
     @abstractmethod
-    def delete_message(self, queue_url, message_id):
+    def delete_message(self, queue_url:str, message_id: str) -> dict:
         pass
