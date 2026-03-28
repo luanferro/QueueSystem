@@ -14,6 +14,5 @@ router = APIRouter(
 @router.post("/", response_model=OrderResponse, status_code=202)
 def create_order(order: OrderCreate, db: Session = Depends(get_db), order_service: OrderService = Depends(get_order_service)):
     new_order = order_service.create_order(db, order)
-    if not new_order:
-        raise HTTPException(status_code=400, detail="Erro ao criar pedido. Verifique os dados inseridos")
+
     return new_order
