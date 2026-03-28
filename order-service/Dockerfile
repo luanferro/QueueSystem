@@ -3,6 +3,7 @@ FROM python:3.14-slim
 # Evita arquivos .pyc e buffering
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/order-service/src
 
 # Diretório de trabalho
 WORKDIR /order-service
@@ -27,4 +28,4 @@ COPY . .
 EXPOSE 8080
 
 # Comando padrão (FastAPI exemplo)
-CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
