@@ -3,6 +3,7 @@ import os
 from config.broker_client import BrokerClient
 from mypy_boto3_sqs import SQSClient
 from typing import Self
+import json
 
 class SqsClient(BrokerClient):
     _instance: Self | None = None
@@ -32,20 +33,21 @@ class SqsClient(BrokerClient):
         self._client = boto3.client(
                 "sqs",
                 endpoint_url=os.getenv("SQS_ENDPOINT"),
-                region_name=os.getenv("SQS_REGION"),
+                region_name=os.getenv("AWS_DEFAULT_REGION"),
                 aws_access_key_id=os.getenv("AWS_KEY_ID"),
                 aws_secret_access_key=os.getenv("AWS_SECRET_KEY")
             )
+        
     
     def publish_message(self, queue_url: str, message: dict) -> dict:
         return self._client.send_message(
             QueueUrl=queue_url,
-            MessageBody=message
+            MessageBody=json.dumps(message)
         )
 
-    def delete_message(self, queue_url: str, message_id: str) -> dict:
+    def delete_message(self, queue_url: str, receipt_handle: str) -> dict:
         return self._client.delete_message(
             QueueUrl=queue_url,
-            ReceiptHandle=message_id
+            ReceiptHandle=receipt_handle
         )
 

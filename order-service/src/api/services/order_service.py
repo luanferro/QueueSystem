@@ -20,10 +20,11 @@ class OrderService():
         SQS_QUEUE_URL = f"{BASE_URL}/{ACCOUNT_ID}/{PROFILE}-{QUEUE_NAME}"
 
         self.producer = Producer(
-            sqs_client.get_client(), 
+            sqs_client.get_instance(), 
             SQS_QUEUE_URL
         )
 
+    
     def create_order(self, db: Session, order_data: OrderCreate):
 
         new_order = Order(**order_data.model_dump())
