@@ -1,6 +1,8 @@
 services:
   order-service:
-    build: ./order-service
+    build: 
+      context: .
+      dockerfile: order-service/Dockerfile
     container_name: order-service
     ports:
       - "8080:8080"

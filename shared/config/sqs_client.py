@@ -1,6 +1,6 @@
 import boto3
 import os
-from config.broker_client import BrokerClient
+from shared.config.broker_client import BrokerClient
 from mypy_boto3_sqs import SQSClient
 from typing import Self
 import json

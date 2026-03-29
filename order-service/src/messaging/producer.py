@@ -1,4 +1,4 @@
-from config.broker_client import BrokerClient
+from shared.config.broker_client import BrokerClient
 import uuid
 import json
 

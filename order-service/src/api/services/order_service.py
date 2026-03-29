@@ -3,7 +3,7 @@ from messaging.producer import Producer
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from api.schemas.order_schema import OrderCreate
-from config.sqs_client import SqsClient
+from shared.config.sqs_client import SqsClient
 import os
 import logging
 
@@ -20,7 +20,7 @@ class OrderService():
         SQS_QUEUE_URL = f"{BASE_URL}/{ACCOUNT_ID}/{PROFILE}-{QUEUE_NAME}"
 
         self.producer = Producer(
-            sqs_client.get_instance(), 
+            sqs_client, 
             SQS_QUEUE_URL
         )
 

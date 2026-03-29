@@ -3,7 +3,7 @@ FROM python:3.14-slim
 # Evita arquivos .pyc e buffering
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
-ENV PYTHONPATH=/order-service/src
+ENV PYTHONPATH=/order-service/src:/shared
 
 # Diretório de trabalho
 WORKDIR /order-service
@@ -16,13 +16,14 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Copia apenas requirements primeiro (cache de build)
-COPY requirements.txt .
+COPY order-service/requirements.txt .
 
 # Instala dependências Python
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
 # Copia o restante do projeto
-COPY . .
+COPY order-service/ .
+COPY shared/ /shared/shared/
 
 # Porta da aplicação
 EXPOSE 8080
