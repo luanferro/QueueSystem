@@ -32,11 +32,33 @@ class OrderService():
         db.commit()
         db.refresh(new_order)
 
-        try:
-            response = self.producer.publish_order("confirmed_order", order_data.model_dump())
+        try:   
 
-            if response.get("ResponseMetadata", {}).get("HTTPStatusCode") != 200:
-                raise Exception("Falha ao publicar na fila")
+            payload_email = {
+                "to": new_order.email,
+                "subject": "Confirmação de Pedido",
+                "body": f"Olá {new_order.nome_cliente}, seu pedido de {new_order.nome_produto} no valor de R${new_order.valor_total} foi recebido e está sendo processado."
+            }
+
+            payload_nfe = {
+                "order_id": new_order.id,
+                "items": [new_order.nome_produto],
+                "total": new_order.valor_total
+            }
+
+            payload_stock = {
+                "product_id": new_order.product_id,
+                "action": "decrease",
+                "quantity": 1
+            }
+
+            response_job_email = self.producer.publish_order("enviarEmail", payload_email)
+            response_job_nfe = self.producer.publish_order("EmitirNfe", payload_nfe)
+            response_job_stock = self.producer.publish_order("AtualizarEstoque", payload_stock)
+
+            responses = [response_job_email, response_job_nfe, response_job_stock]
+            if any(r.get("ResponseMetadata", {}).get("HTTPStatusCode") != 200 for r in responses):
+                raise Exception("Falha ao publicar uma ou mais mensagens na fila")
             
         except Exception as e:
             logger.exception("Erro ao publicar: %s", e)
