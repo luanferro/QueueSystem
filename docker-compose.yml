@@ -1,6 +1,8 @@
 services:
   order-service:
-    build: ./order-service
+    build: 
+      context: .
+      dockerfile: order-service/Dockerfile
     container_name: order-service
     ports:
       - "8080:8080"
@@ -18,6 +20,30 @@ services:
       - BASE_URL=${BASE_URL}
     depends_on:
       - postgres-db
+
+  worker-service:
+    build: 
+      context: .
+      dockerfile: worker-service/Dockerfile
+    container_name: worker-service
+    environment:
+      - DB_URL=${DB_URL}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - SQS_ENDPOINT=http://localstack:4566
+      - ACCOUNT_ID=${ACCOUNT_ID}
+      - PROFILE=${PROFILE}
+      - QUEUE_NAME=${QUEUE_NAME}
+      - BASE_URL=${BASE_URL}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+    depends_on:
+      - postgres-db
+      - localstack
+      - redis-cache
     
   postgres-db:
     image: postgres:17.3-alpine
@@ -49,16 +75,17 @@ services:
       - "/var/run/docker.sock:/var/run/docker.sock"
 
   localstack-setup:
-    image: localstack/localstack
+    image: amazon/aws-cli
     depends_on:
       - localstack
     environment:
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_DEFAULT_REGION=us-east-1
       - PROFILE=${PROFILE}
-    entrypoint: >
-      sh -c "
-      sleep 5 &&
-      awslocal --endpoint-url=http://localstack:4566 sqs create-queue --queue-name $${PROFILE}-order-queue
-      "
+    volumes:
+      - "./localstack:/scripts"
+    entrypoint: ["sh", "-c", "sleep 5 && sh /scripts/init.sh"]
 
 volumes:
   postgres-data:

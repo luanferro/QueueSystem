@@ -15,4 +15,5 @@ class Order(Base):
     valor_total: Mapped[float] = mapped_column(Float, nullable=False)
     nome_cliente: Mapped[str] = mapped_column(String, nullable=False)
     nome_produto: Mapped[str] = mapped_column(String, nullable=False)
+    product_id: Mapped[str] = mapped_column(String, nullable=False)
     email: Mapped[str] = mapped_column(String, nullable=False)

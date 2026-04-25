@@ -4,6 +4,7 @@ class Orderbase(BaseModel):
     nome_produto: str
     nome_cliente: str
     email: EmailStr
+    product_id: str
     valor_total: float
 
 class OrderCreate(Orderbase):

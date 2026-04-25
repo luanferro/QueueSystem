@@ -1,6 +1,6 @@
 import boto3
 import os
-from config.broker_client import BrokerClient
+from shared.config.broker_client import BrokerClient
 from mypy_boto3_sqs import SQSClient
 from typing import Self
 import json
@@ -58,5 +58,19 @@ class SqsClient(BrokerClient):
         return self._client.delete_message(
             QueueUrl=queue_url,
             ReceiptHandle=receipt_handle
+        )
+
+    def receive_message(self, queue_url: str, max_number_of_messages: int = 1, wait_time_seconds: int = 20) -> dict:
+        return self._client.receive_message(
+            QueueUrl=queue_url,
+            MaxNumberOfMessages=max_number_of_messages,
+            WaitTimeSeconds=wait_time_seconds
+        )
+
+    def change_message_visibility(self, queue_url: str, receipt_handle: str, visibility_timeout: int = 0) -> dict:
+        return self._client.change_message_visibility(
+            QueueUrl=queue_url,
+            ReceiptHandle=receipt_handle,
+            VisibilityTimeout=visibility_timeout
         )
 
